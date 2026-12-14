@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{tikz}
+
+\geometry{margin=2.5cm}
+
+\title{Topologia obliczeniowa -- projekt 2}
+\author{Michał Krajewski}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Charakterystyka Eulera}
+
+Dla kompleksu symplicjalnego $K$ charakterystykę Eulera liczymy ze wzoru
+\[
+    \chi(K)=\sum_{j\geq 0}(-1)^j f_j,
+\]
+gdzie $f_j$ oznacza liczbę sympleksów wymiaru $j$. W przypadku kompleksu
+jednowymiarowego wzór upraszcza się do $\chi=f_0-f_1$, czyli liczby
+wierzchołków minus liczba krawędzi.
+
+\section{Zadanie 1 -- krzywe na płaszczyźnie}
+
+\subsection{Kompleksy o małej liczbie wierzchołków}
+
+Okrąg można zapisać jako brzeg trójkąta. Kompleks ma wtedy trzy wierzchołki
+i trzy krawędzie, więc
+\[
+    f=(3,3), \qquad \chi=3-3=0.
+\]
+
+Ósemkę zapisujemy jako dwa brzegi trójkątów mające jeden wspólny
+wierzchołek. Otrzymujemy pięć wierzchołków i sześć krawędzi, zatem
+\[
+    f=(5,6), \qquad \chi=5-6=-1.
+\]
+
+W przypadku trzech parami stycznych okręgów każdą składową zapisujemy jako
+brzeg trójkąta. Punkty styczności są wspólnymi wierzchołkami odpowiednich
+okręgów. Cały kompleks ma sześć wierzchołków i dziewięć krawędzi, dlatego
+\[
+    f=(6,9), \qquad \chi=6-9=-3.
+\]
+
+Obliczenia zostały również wykonane w programie przy użyciu biblioteki
+\texttt{GUDHI} i dały takie same wyniki.
+
+\subsection{Kompleksy o dużej liczbie wierzchołków}
+
+Następnie każdy okrąg podzielono na 1000 krawędzi. Dla pojedynczego okręgu
+otrzymano
+\[
+    f=(1000,1000), \qquad \chi=0.
+\]
+Dwa okręgi mają jeden wspólny wierzchołek, dlatego dla ósemki otrzymano
+\[
+    f=(1999,2000), \qquad \chi=-1.
+\]
+W układzie trzech okręgów występują trzy różne punkty styczności. Wynik to
+\[
+    f=(2997,3000), \qquad \chi=-3.
+\]
+Zwiększenie liczby wierzchołków zmieniło $f$-wektory, ale nie zmieniło
+charakterystyki Eulera żadnego z kształtów.
+
+\subsection{Pogrubione krzywe}
+
+Każdy kształt pogrubiono do cienkiego obszaru i podzielono na trójkąty.
+Pogrubiony okrąg ma jeden otwór, pogrubiona ósemka ma dwa otwory, a układ
+trzech okręgów ma cztery otwory.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[scale=0.9]
+        \foreach \x in {0,...,7} {
+            \fill (\x,0) circle (1.8pt);
+            \fill (\x,1.2) circle (1.8pt);
+        }
+        \draw[thick] (0,0) -- (7,0);
+        \draw[thick] (0,1.2) -- (7,1.2);
+        \foreach \x in {0,...,7} {
+            \draw (\x,0) -- (\x,1.2);
+        }
+        \foreach \x in {0,...,6} {
+            \draw (\x,0) -- (\x+1,1.2);
+        }
+        \node[left] at (0,1.2) {brzeg taśmy};
+        \node[left] at (0,0) {brzeg taśmy};
+    \end{tikzpicture}
+    \caption{Fragment zagęszczonej taśmy podzielonej na trójkąty.}
+    \label{fig:triangulowana-tasma}
+\end{figure}
+
+Dla małej liczby trójkątów otrzymano
+\begin{align*}
+    \text{okrąg:}       &\quad f=(16,32,16),  &\chi&=16-32+16=0,\\
+    \text{ósemka:}      &\quad f=(24,51,26),  &\chi&=24-51+26=-1,\\
+    \text{trzy okręgi:} &\quad f=(36,81,42),  &\chi&=36-81+42=-3.
+\end{align*}
+
+Po zagęszczeniu triangulacji wyniki były następujące:
+\begin{align*}
+    \text{okrąg:}       &\quad f=(3360,9760,6400),    &\chi&=0,\\
+    \text{ósemka:}      &\quad f=(5439,15840,10400),  &\chi&=-1,\\
+    \text{trzy okręgi:} &\quad f=(8757,25560,16800),  &\chi&=-3.
+\end{align*}
+
+Pogrubienie i zwiększenie liczby trójkątów zmieniło $f$-wektory, ale
+charakterystyka Eulera pozostała taka sama jak dla wyjściowych krzywych.
+
+\section{Zadanie 2 -- sfera}
+
+\subsection{Najmniejsza triangulacja}
+
+Najprostsza triangulacja sfery to brzeg czworościanu. Składa się on z
+czterech wierzchołków, sześciu krawędzi i czterech trójkątów. Stąd
+\[
+    f=(4,6,4), \qquad \chi=4-6+4=2.
+\]
+
+\subsection{Zagęszczanie triangulacji}
+
+Aby otrzymać gęstsze triangulacje, sferę podzielono równoleżnikami.
+Obszar między dwoma sąsiednimi równoleżnikami tworzy triangulowaną taśmę.
+Kolejne taśmy sklejono wspólnymi okręgami brzegowymi, a skrajne
+równoleżniki połączono z biegunami. Otrzymano kolejno
+\begin{align*}
+    f&=(6,12,8),\\
+    f&=(26,72,48),\\
+    f&=(98,288,192),\\
+    f&=(1002,3000,2000).
+\end{align*}
+We wszystkich przypadkach charakterystyka Eulera była równa $2$.
+Jeżeli użyjemy $r$ równoleżników i $m$ punktów na każdym z nich, to
+\[
+    f=(rm+2,\,3rm,\,2rm),
+\]
+więc $\chi=(rm+2)-3rm+2rm=2$. Liczbę wierzchołków można zwiększać przez
+dodawanie równoleżników lub punktów na każdym równoleżniku, bez zmiany
+topologii sfery.
+
+\subsection{Usuwanie trójkątów}
+
+Z najgęstszej triangulacji usunięto kolejno jeden, dwa i trzy trójkąty bez
+wspólnych wierzchołków. Ich krawędzie pozostały w kompleksie. Wyniki były
+następujące:
+\begin{align*}
+    \text{jeden usunięty trójkąt:}  &\quad f=(1002,3000,1999), &\chi&=1,\\
+    \text{dwa usunięte trójkąty:}   &\quad f=(1002,3000,1998), &\chi&=0,\\
+    \text{trzy usunięte trójkąty:}  &\quad f=(1002,3000,1997), &\chi&=-1.
+\end{align*}
+Każdy usunięty trójkąt tworzy nowy otwór i zmniejsza $\chi$ o jeden.
+Sfera bez dwóch trójkątów ma $\chi=0$, tak samo jak pogrubiony okrąg,
+a sfera bez trzech trójkątów ma $\chi=-1$, tak samo jak pogrubiona ósemka.
+
+\section{Zadanie 3 -- torus}
+
+\subsection{Najmniejsza triangulacja}
+
+Najmniejsza triangulacja torusa ma siedem wierzchołków, 21 krawędzi
+i 14 trójkątów. Zatem
+\[
+    f=(7,21,14), \qquad \chi=7-21+14=0.
+\]
+
+\subsection{Torus z triangulowanych taśm}
+
+Gęstszy torus zbudowano z triangulowanych taśm oplatających go dookoła.
+Sąsiednie taśmy mają wspólny brzeg, a pierwsza taśma jest sklejona
+z ostatnią. W drugim kierunku końce każdej taśmy również są sklejone.
+Dzięki temu powstaje powierzchnia torusa bez brzegu.
+
+Dla kilku rosnących rozmiarów otrzymano
+\begin{align*}
+    f&=(9,27,18),\\
+    f&=(40,120,80),\\
+    f&=(200,600,400),\\
+    f&=(1000,3000,2000).
+\end{align*}
+Jeżeli użyjemy $r$ taśm oraz $m$ punktów na każdej z nich, to
+\[
+    f=(rm,\,3rm,\,2rm),
+\]
+a więc $\chi=rm-3rm+2rm=0$. Zagęszczanie triangulacji nie zmienia
+charakterystyki Eulera torusa.
+
+\subsection{Usuwanie trójkątów}
+
+Z gęstej triangulacji usunięto jeden, dwa i trzy trójkąty bez wspólnych
+wierzchołków, pozostawiając ich krawędzie. Otrzymano
+\begin{align*}
+    \text{jeden usunięty trójkąt:}  &\quad f=(1000,3000,1999), &\chi&=-1,\\
+    \text{dwa usunięte trójkąty:}   &\quad f=(1000,3000,1998), &\chi&=-2,\\
+    \text{trzy usunięte trójkąty:}  &\quad f=(1000,3000,1997), &\chi&=-3.
+\end{align*}
+Tak jak dla sfery, każdy nowy otwór zmniejsza $\chi$ o jeden.
+
+\subsection{Porównanie wyników}
+
+Charakterystyka Eulera nie zależy od liczby i gęstości trójkątów, ale od
+topologii badanego kształtu. Nie opisuje jednak kształtu całkowicie.
+Przykładowo torus i okrąg mają $\chi=0$, mimo że nie są homeomorficzne
+i mają nawet różne wymiary. Kształty o tej samej charakterystyce Eulera
+nie muszą więc być takie same.
+
+\end{document}
